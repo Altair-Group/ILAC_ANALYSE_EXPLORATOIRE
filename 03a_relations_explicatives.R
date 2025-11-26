@@ -80,23 +80,23 @@ corrplot::corrplot(cor_spearman,
 # --- 5.1.4 Scatter plots individuels pour chaque paire ---
 
 # Boucle sur toutes les paires (i < j pour éviter doublons)
-for (i in 1:(length(num_vars)-1)) {
-  for (j in (i+1):length(num_vars)) {
-    var_x <- num_vars[i]
-    var_y <- num_vars[j]
-
-    # Récupérer les corrélations
-    cor_p <- cor_pearson[var_x, var_y]
-    cor_s <- cor_spearman[var_x, var_y]
-
-    # Créer le scatter plot
-    p_scatter <- ggplot(df_num, aes(x = .data[[var_x]], y = .data[[var_y]])) +
-      geom_point(alpha = 0.2, size = 0.5) +
-      labs(title = sprintf("%s vs %s", var_x, var_y),
-           x = var_x, y = var_y)
-    print(p_scatter)
-  }
-}
+# for (i in 1:(length(num_vars)-1)) {
+#   for (j in (i+1):length(num_vars)) {
+#     var_x <- num_vars[i]
+#     var_y <- num_vars[j]
+# 
+#     # Récupérer les corrélations
+#     cor_p <- cor_pearson[var_x, var_y]
+#     cor_s <- cor_spearman[var_x, var_y]
+# 
+#     # Créer le scatter plot
+#     p_scatter <- ggplot(df_num, aes(x = .data[[var_x]], y = .data[[var_y]])) +
+#       geom_point(alpha = 0.2, size = 0.5) +
+#       labs(title = sprintf("%s vs %s", var_x, var_y),
+#            x = var_x, y = var_y)
+#     print(p_scatter)
+#   }
+# }
 
 # --- 5.1.5 Tests t de Student sur les corrélations ---
 

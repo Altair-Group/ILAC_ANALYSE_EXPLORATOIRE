@@ -11,7 +11,7 @@
 # ----------------------------------------------------------------------------
 # PARAMÈTRES : CHOIX DE LA VARIABLE
 # ----------------------------------------------------------------------------
-var <- "Density"  # Options : DriverAge, CarAge, Density
+var <- "DriverAge"  # Options : DriverAge, CarAge, Density
 
 # ----------------------------------------------------------------------------
 # ÉTAPE 1 : STATISTIQUES DESCRIPTIVES
@@ -192,7 +192,7 @@ print(outliers_table)
 # Ajuster manuellement selon la table de détection ci-dessus
 
 outlier_method <- "RobustZ"  # Options : "IQR", "Zscore", "RobustZ"
-outlier_action <- "none"     # Options : "winsorize", "remove", "capping", "none"
+outlier_action <- "capping"     # Options : "winsorize", "remove", "capping", "none"
 winsorize_quantiles <- c(0.05, 0.95)  # Si winsorize : quantiles limites
 
 # Sélectionner les outliers selon la méthode choisie

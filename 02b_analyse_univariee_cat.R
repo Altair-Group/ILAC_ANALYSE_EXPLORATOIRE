@@ -11,7 +11,7 @@
 # ----------------------------------------------------------------------------
 # PARAMÈTRES : CHOIX DE LA VARIABLE
 # ----------------------------------------------------------------------------
-var <- "Region"  # Options : Power, Brand, Gas, Region
+var <- "Power"  # Options : Power, Brand, Gas, Region
 
 # ----------------------------------------------------------------------------
 # ÉTAPE 1 : STATISTIQUES DESCRIPTIVES
@@ -129,7 +129,7 @@ print(outliers_cat_table)
 # ----------------------------------------------------------------------------
 
 # Paramètres de traitement
-outlier_action_cat <- "none"  # Options : "group", "none"
+outlier_action_cat <- "group"  # Options : "group", "none"
 
 if (outlier_action_cat == "none") {
   # Aucun traitement
