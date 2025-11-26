@@ -4,8 +4,6 @@
 # Contenu : LR test et Pseudo-R² pour identifier les variables liées à ClaimNb
 # ============================================================================
 
-source("R/00_setup.R")
-
 # ============================================================================
 # 4.1 TOUTES VARIABLES vs ClaimNb (via Pseudo-R² GLM Poisson)
 # ============================================================================
