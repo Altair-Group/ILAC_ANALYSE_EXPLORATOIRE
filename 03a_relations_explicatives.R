@@ -69,10 +69,6 @@ corrplot::corrplot(cor_pearson,
                    title = "Corrélogramme - Pearson",
                    mar = c(0, 0, 2, 0))
 
-# Sauvegarder en PDF
-# dev.copy2pdf(file = "outputs/figures/03_correlogramme_pearson.pdf",
-#              width = 8, height = 8)
-
 # Corrélogramme Spearman
 corrplot::corrplot(cor_spearman,
                    method = "color",
@@ -82,10 +78,6 @@ corrplot::corrplot(cor_spearman,
                    tl.srt = 45,
                    title = "Corrélogramme - Spearman",
                    mar = c(0, 0, 2, 0))
-
-# Sauvegarder en PDF
-# dev.copy2pdf(file = "outputs/figures/03_correlogramme_spearman.pdf",
-#              width = 8, height = 8)
 
 # --- 5.1.4 Scatter plots individuels pour chaque paire ---
 
@@ -105,11 +97,6 @@ for (i in 1:(length(num_vars)-1)) {
       labs(title = sprintf("%s vs %s", var_x, var_y),
            x = var_x, y = var_y)
     print(p_scatter)
-
-    # Sauvegarder
-    # filename <- sprintf("outputs/figures/03_scatter_%s_%s.pdf", var_x, var_y)
-    # ggsave(filename, plot = p_scatter, width = 7, height = 6)
-
   }
 }
 
@@ -157,15 +144,6 @@ for (i in 1:(n_num-1)) {
 }
 
 print(correlation_tests)
-
-# Export LaTeX
-# correlation_export <- correlation_tests[, c("Variable1", "Variable2", "P_value", "r")]
-# xtab_corr_tests <- xtable::xtable(correlation_export,
-#                                    label = "tab:correlation_tests")
-# xtable::print.xtable(xtab_corr_tests,
-#                      file = "outputs/tables/03_correlation_tests.tex",
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)
 
 # ============================================================================
 # 5.2 RELATIONS CATÉGORIQUES ↔ CATÉGORIQUES
@@ -282,21 +260,9 @@ p_heatmap <- ggplot(cramer_df, aes(x = Var1, y = Var2, fill = Value)) +
 
 print(p_heatmap)
 
-# ggsave("outputs/figures/03_cramer_heatmap.pdf",
-#        plot = p_heatmap, width = 8, height = 7)
-
 # --- 5.2.5 Export des résultats des tests du Chi² ---
 
 print(chi2_results)
-
-# Export LaTeX
-# chi2_export <- chi2_results[, c('Variable1', 'Variable2', 'P_value', 'V_Cramer')]
-# xtab_chi2 <- xtable::xtable(chi2_export,
-#                              label = "tab:chi2_tests")
-# xtable::print.xtable(xtab_chi2,
-#                      file = "outputs/tables/03_chi2_tests.tex",
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)
 
 # --- 5.2.6 Tables de contingence pour toutes les paires ---
 
@@ -314,16 +280,6 @@ for (k in 1:nrow(chi2_results)) {
   # Ajouter les marges (totaux en %)
   cont_table_pct_margins <- addmargins(cont_table_pct)
   print(cont_table_pct_margins)
-
-  # Export LaTeX
-  # filename <- sprintf("outputs/tables/03_contingency_%s_%s.tex", var1, var2)
-  # 
-  # xtab_cont <- xtable::xtable(cont_table_pct_margins,
-  #                              label = sprintf("tab:cont_%s_%s", var1, var2),
-  #                              digits = 2)
-  # xtable::print.xtable(xtab_cont,
-  #                      file = filename,
-  #                      booktabs = TRUE)
 
 }
 
@@ -401,15 +357,6 @@ for (num_var in num_vars) {
 # Afficher les résultats (sans F_diff pour l'affichage)
 print(anova_results)
 
-# Export LaTeX (version simplifiée pour présentation)
-# anova_export <- anova_results[, c("Variable1", "Variable2", "P_value", "Eta2")]
-# xtab_anova <- xtable::xtable(anova_export,
-#                              label = "tab:anova_eta2")
-# xtable::print.xtable(xtab_anova,
-#                      file = "outputs/tables/03_anova_eta2.tex",
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)
-
 # --- 5.3.2 Heatmap des Eta² ---
 
 # Créer matrice Eta²
@@ -439,9 +386,6 @@ p_eta2_heatmap <- ggplot(eta2_df, aes(x = Cat_Var, y = Num_Var, fill = Eta2)) +
 
 print(p_eta2_heatmap)
 
-# ggsave("outputs/figures/03_eta2_heatmap.pdf",
-#        plot = p_eta2_heatmap, width = 9, height = 8)
-
 # --- 5.3.3 Boxplots groupés pour chaque combinaison ---
 
 for (num_var in num_vars) {
@@ -468,11 +412,5 @@ for (num_var in num_vars) {
       theme(legend.position = "none",
             axis.text.x = element_text(angle = 45, hjust = 1))
     print(p_box)
-    # Sauvegarder
-    # filename <- sprintf("outputs/figures/03_boxplot_%s_by_%s.pdf",
-    #                     num_var, cat_var)
-    # ggsave(filename, plot = p_box, width = 8, height = 6)
-    # 
-    # cat(sprintf("Boxplot généré : %s\n", filename))
   }
 }

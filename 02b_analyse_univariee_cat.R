@@ -51,15 +51,6 @@ stats_cat_table <- data.frame(
 
 print(stats_cat_table)
 
-# Export table LaTeX
-# xtab_stats_cat <- xtable::xtable(stats_cat_table,
-#                                   label = paste0("tab:stats_cat_", var),
-#                                   digits = 2)
-# xtable::print.xtable(xtab_stats_cat,
-#                      file = paste0("outputs/tables/02_stats_cat_", var, ".tex"),
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)
-
 # Table de distribution détaillée
 freq_df <- data.frame(
   Catégorie = names(freq_table),
@@ -111,9 +102,6 @@ p_bar <- ggplot(freq_df_plot, aes(x = reorder(Catégorie, -Fréquence), y = Fré
   ylim(0, max(freq_df_plot$Fréquence) * 1.1)
 print(p_bar)
 
-# ggsave(paste0("outputs/figures/02_barplot_cat_", var, ".pdf"),
-#        plot = p_bar, width = 10, height = 6)
-
 # ----------------------------------------------------------------------------
 # ÉTAPE 4 : DÉTECTION DES CATÉGORIES RARES (OUTLIERS)
 # ----------------------------------------------------------------------------
@@ -137,15 +125,6 @@ outliers_cat_table <- data.frame(
 outliers_cat_table <- outliers_cat_table[order(-outliers_cat_table$Fréquence), ]
 
 print(outliers_cat_table)
-
-# Export table LaTeX
-# xtab_outliers_cat <- xtable::xtable(outliers_cat_table,
-#                                      label = paste0("tab:outliers_cat_", var),
-#                                      digits = c(0, 0, 0, 2, 0))
-# xtable::print.xtable(xtab_outliers_cat,
-#                      file = paste0("outputs/tables/02_outliers_cat_", var, ".tex"),
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)
 
 # ----------------------------------------------------------------------------
 # ÉTAPE 5 : TRAITEMENT DES CATÉGORIES RARES
@@ -206,9 +185,6 @@ p_exposure_cat <- ggplot(var_summary_cat,
         legend.position = "none")
 print(p_exposure_cat)
 
-# ggsave(paste0("outputs/figures/02_exposure_cat_", var, "_", outlier_action_cat, ".pdf"),
-#        plot = p_exposure_cat, width = 10, height = 6)
-
 # Fréquence de sinistres par catégorie avec IC 95%
 p_freq_cat <- ggplot(var_summary_cat,
                      aes(x = reorder(.data[[paste0(var, "_clean")]], -Claim_Frequency),
@@ -228,6 +204,3 @@ p_freq_cat <- ggplot(var_summary_cat,
   theme(axis.text.x = element_text(angle = 45, hjust = 1),
         legend.position = "none")
 print(p_freq_cat)
-
-# ggsave(paste0("outputs/figures/02_freq_cat_", var, "_", outlier_action_cat, ".pdf"),
-#        plot = p_freq_cat, width = 10, height = 6)

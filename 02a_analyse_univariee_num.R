@@ -66,15 +66,6 @@ stats_table <- data.frame(
 
 print(stats_table)
 
-# Export table LaTeX
-# xtab_stats <- xtable::xtable(stats_table,
-#                               label = paste0("tab:stats_", var),
-#                               digits = 2)
-# xtable::print.xtable(xtab_stats,
-#                      file = paste0("outputs/tables/02_stats_", var, ".tex"),
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)
-
 # ----------------------------------------------------------------------------
 # ÉTAPE 2 : TRAITEMENT DES VALEURS MANQUANTES
 # ----------------------------------------------------------------------------
@@ -120,9 +111,6 @@ p_hist_raw <- ggplot(df, aes(x = x)) +
         legend.key = element_blank())
 print(p_hist_raw)
 
-# ggsave(paste0("outputs/figures/02_hist_raw_", var, ".pdf"),
-#        plot = p_hist_raw, width = 8, height = 5)
-
 # Boxplot
 p_box <- ggplot(df, aes(y = x)) +
   geom_boxplot(fill = "#D55E00", alpha = 0.7) +
@@ -131,9 +119,6 @@ p_box <- ggplot(df, aes(y = x)) +
   theme(axis.text.x = element_blank(),
         axis.ticks.x = element_blank())
 print(p_box)
-
-# ggsave(paste0("outputs/figures/02_boxplot_", var, ".pdf"),
-#        plot = p_box, width = 8, height = 5)
 
 # Violin plot
 p_violin <- ggplot(df, aes(x = "", y = x)) +
@@ -145,9 +130,6 @@ p_violin <- ggplot(df, aes(x = "", y = x)) +
   theme(axis.text.x = element_blank(),
         axis.ticks.x = element_blank())
 print(p_violin)
-
-# ggsave(paste0("outputs/figures/02_violin_", var, ".pdf"),
-#        plot = p_violin, width = 8, height = 10)
 
 # ----------------------------------------------------------------------------
 # ÉTAPE 4 : DÉTECTION DES OUTLIERS (3 MÉTHODES)
@@ -206,15 +188,6 @@ outliers_table <- data.frame(
 
 print(outliers_table)
 
-# Export table LaTeX
-# xtab_outliers <- xtable::xtable(outliers_table,
-#                                 label = paste0("tab:outliers_", var),
-#                                 digits = c(2, 2, 2, 2, 2, 2, 0, 2))
-# xtable::print.xtable(xtab_outliers,
-#                      file = paste0("outputs/tables/02_outliers_", var, ".tex"),
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)
-
 # ----------------------------------------------------------------------------
 # ÉTAPE 5 : TRAITEMENT DES OUTLIERS
 # ----------------------------------------------------------------------------
@@ -267,9 +240,6 @@ p_exposure <- ggplot(df, aes(x = .data[[paste0(var, "_clean")]], y = Exposure)) 
        y = "Exposition (en années)")
 print(p_exposure)
 
-# ggsave(paste0("outputs/figures/02_exposure_", var, "_", outlier_action, ".pdf"),
-#        plot = p_exposure, width = 8, height = 5)
-
 # 2. Relation avec fréquence moyenne de sinistres
 # Créer bins pour la variable continue
 var_summary <- df %>%
@@ -293,9 +263,6 @@ p_freq <- ggplot(var_summary, aes(x = .data[[paste0(var, "_clean")]], y = Obs.Cl
   theme(legend.position = c(0.95, 0.95),
         legend.justification = c("right", "top"))
 print(p_freq)
-
-# ggsave(paste0("outputs/figures/02_freq_", var, "_", outlier_action, ".pdf"),
-#        plot = p_freq, width = 8, height = 5)
 
 # ----------------------------------------------------------------------------
 # ÉTAPE 7 (OPTIONNEL) : VERSION BINNÉE PAR QUANTILES
@@ -332,9 +299,6 @@ p_exposure_binned <- ggplot(exposure_by_bin,
   ylim(0, max(exposure_by_bin$Total_Exposure) * 1.1)
 print(p_exposure_binned)
 
-# ggsave(paste0("outputs/figures/02_exposure_binned_", var, "_", outlier_action, ".pdf"),
-#        plot = p_exposure_binned, width = 10, height = 6)
-
 # Relation avec fréquence moyenne de sinistres (version binnée)
 var_summary_binned <- df %>%
   group_by(.data[[paste0(var, "_binned")]]) %>%
@@ -366,6 +330,3 @@ p_freq_binned <- ggplot(var_summary_binned,
   theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
   ylim(0, max(var_summary_binned$IC_Upper) * 1.15)
 print(p_freq_binned)
-
-# ggsave(paste0("outputs/figures/02_freq_binned_", var, "_", outlier_action, ".pdf"),
-#        plot = p_freq_binned, width = 10, height = 6)

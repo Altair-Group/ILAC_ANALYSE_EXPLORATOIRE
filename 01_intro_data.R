@@ -79,16 +79,6 @@ rownames(var_classification) <- NULL
 # Afficher la classification
 print(var_classification)
 
-# Export LaTeX
-xtab_classification <- xtable::xtable(var_classification,
-                                      caption = "Classification des variables du jeu de données",
-                                      label = "tab:var_classification")
-xtable::print.xtable(xtab_classification,
-                     file = "outputs/tables/01_var_classification.tex",
-                     include.rownames = FALSE,
-                     caption.placement = "top",
-                     booktabs = TRUE)
-
 # ----------------------------------------------------------------------------
 # ÉTAPE 3 : ANALYSE DU PORTEFEUILLE
 # ----------------------------------------------------------------------------
@@ -114,9 +104,6 @@ p_exposure <- ggplot(exposure_df, aes(x = Mois, y = n)) +
   ylim(0, max(exposure_df$n) * 1.1)
 print(p_exposure)
 
-ggsave("outputs/figures/01_exposure_distribution.pdf",
-       plot = p_exposure, width = 10, height = 6)
-
 # --- 3.2 Distribution du nombre de sinistres ---
 # Variable réponse : nombre de sinistres (comptage : 0, 1, 2, 3, ...)
 
@@ -133,9 +120,6 @@ p_claimnb <- ggplot(claimnb_df, aes(x = ClaimNb, y = n)) +
   ylim(0, max(claimnb_df$n) * 1.1) +
   scale_x_continuous(breaks = 0:max(df$ClaimNb))
 print(p_claimnb)
-
-ggsave("outputs/figures/01_claimnb_distribution.pdf",
-       plot = p_claimnb, width = 10, height = 6)
 
 # --- 3.3 Fréquence de sinistralité
 # Formule : Fréquence = Total sinistres / Total exposition

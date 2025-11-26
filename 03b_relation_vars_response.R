@@ -131,13 +131,3 @@ for (var in all_vars) {
 
 pseudo_r2_results <- pseudo_r2_results[order(-pseudo_r2_results$Pseudo_R2), ]
 print(pseudo_r2_results)
-
-# Export LaTeX ---
-# pseudo_r2_export <- pseudo_r2_results[, c("Variable", "Type", "P_value", "Pseudo_R2")]
-# xtab_pseudo_r2 <- xtable::xtable(pseudo_r2_export,
-#                                   label = "tab:pseudo_r2_response",
-#                                   digits = c(0, 0, 0, 0, 4))
-# xtable::print.xtable(xtab_pseudo_r2,
-#                      file = "outputs/tables/03b_pseudo_r2_response.tex",
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)

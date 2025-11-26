@@ -1,16 +1,45 @@
 # ============================================================================
-# SETUP - Configuration de l'environnement
+# SETUP
 # ============================================================================
 
-# RENV : À exécuter UNE SEULE FOIS au début du projet
-# install.packages("renv")
-# renv::init(bare = TRUE)
-# install.packages("remotes")
-# remotes::install_github("dutangc/CASdatasets")
-# install.packages(c("dplyr", "tidyr", "ggplot2", ...))
-# Après avoir installé tous vos packages : renv::snapshot()
+# ----------------------------------------------------------------------------
+# Installation des packages requis
+# ----------------------------------------------------------------------------
 
-# Pour les participants qui clonent le repo : renv::restore()
+# Liste complète des packages utilisés dans ce projet
+packages_required <- c(
+  # Packages chargés avec library()
+  "CASdatasets",    # Dataset freMTPLfreq (via GitHub)
+  "ggplot2",        # Visualisations
+  "dplyr",          # Manipulation de données
+
+  # Packages utilisés avec notation explicite package::fonction()
+  "tidyr",          # pivot_longer() pour pivoter les données
+  "psych",          # describe()     pour statistiques descriptives
+  "corrplot",       # corrplot()     pour corrélogrammes
+  "fitdistrplus"    # descdist()     pour choix de distribution
+)
+
+# Vérifier et installer les packages manquants (sauf CASdatasets)
+packages_to_install <- packages_required[!packages_required %in% installed.packages()[,"Package"]]
+packages_to_install <- setdiff(packages_to_install, "CASdatasets")  # Exclure CASdatasets
+
+if (length(packages_to_install) > 0) {
+  cat("Installation des packages manquants :\n")
+  cat(paste("-", packages_to_install, collapse = "\n"), "\n")
+  install.packages(packages_to_install)
+}
+
+# CASdatasets doit être installé depuis GitHub
+if (!"CASdatasets" %in% installed.packages()[,"Package"]) {
+  cat("Installation de CASdatasets depuis GitHub...\n")
+  if (!"remotes" %in% installed.packages()[,"Package"]) {
+    install.packages("remotes")
+  }
+  remotes::install_github("dutangc/CASdatasets")
+}
+
+cat("✓ Tous les packages sont installés !\n\n")
 
 # ----------------------------------------------------------------------------
 # Philosophie de chargement des packages
@@ -47,20 +76,9 @@ library(dplyr)        # Manipulation de données (pipe %>%, filter, select, etc.
 # ----------------------------------------------------------------------------
 
 # corrplot::corrplot()                       # Corrélogrammes
-# GGally::ggpairs()                          # Matrices de scatter plots
-# pheatmap::pheatmap()                       # Heatmaps
-# vcd::mosaic(), vcd::assoc()                # Mosaicplots
-# FactoMineR::PCA()                          # Analyse en Composantes Principales
-# factoextra::fviz_pca_biplot()              # Visualisations ACP
 # psych::describe()                          # Statistiques descriptives
-# Hmisc::rcorr()                             # Corrélations avec significativité
-# DescTools::CramerV(), DescTools::EtaSq()   # V de Cramér, Eta²
-# nortest::ad.test()                         # Tests de normalité
-# car::vif()                                 # Variance Inflation Factor
-# boot::boot()                               # Bootstrap
-# VIM::aggr()                                # Visualisation valeurs manquantes
-# mice::mice()                               # Imputation multiple
-# MASS::glm.nb()                             # GLM Binomiale Négative
+# tidyr::pivot_longer()                      # Remodeler les données
+# fitdistrplus::descdist()                   # Graphique de Cullen-Frey
 
 # ----------------------------------------------------------------------------
 # Chargement des données

@@ -83,15 +83,6 @@ comparison_df <- data.frame(
 
 print(head(comparison_df, 15))
 
-# Export LaTeX (15 premières lignes)
-# xtab_comparison <- xtable::xtable(head(comparison_df, 15),
-#                                    label = "tab:comparison_poisson",
-#                                    digits = c(0, 0, 0, 4, 4, 2))
-# xtable::print.xtable(xtab_comparison,
-#                      file = "outputs/tables/03_comparison_poisson.tex",
-#                      include.rownames = FALSE,
-#                      booktabs = TRUE)
-
 # --- 3.1.6 Visualisation : Fréquences relatives observées vs prédites ---
 
 # Format long pour ggplot
@@ -113,18 +104,9 @@ p_comparison <- ggplot(comparison_long, aes(x = Nombre_sinistres, y = Probabilit
   theme(legend.position = "bottom")
 print(p_comparison)
 
-# ggsave("outputs/figures/03_adequation_poisson.pdf",
-#        plot = p_comparison, width = 10, height = 6)
-
 # ============================================================================
 # 3.2 GRAPHE SKEWNESS-KURTOSIS (CULLEN & FREY)
 # ============================================================================
 
-# Ouvrir le device PDF pour sauvegarder le graphique
-# pdf("outputs/figures/03_cullen_frey.pdf", width = 8, height = 6)
-
 # Générer le graphe de Cullen-Frey avec bootstrap
 fitdistrplus::descdist(df$ClaimNb, discrete = TRUE, boot = 1000)
-
-# Fermer le device
-# dev.off()
